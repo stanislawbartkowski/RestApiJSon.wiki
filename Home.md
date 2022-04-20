@@ -72,6 +72,8 @@ f.write("{'response' : '" + params + "'}")
 f.close()
 ```
 
-# PYTHON3
+# action
 
-*Action* contains Python3 script file in *pythonhome* directory.
+## PYTHON3
+
+The name of the Python3 script file in *pythonhome* directory.
