@@ -9,6 +9,7 @@ Welcome to the RestApiJSon wiki!
 | output | STDOUT \| TMPFILE \| INTERNAL | STDOUT | Location of response content
 | action | string | (mandatory) | Depends on *proc*
 | pars | Table {name, type} | (no params) | REST/API URL query params
+| updatequery | true/false | false | Valid only for SQL proc. Should be added to DELETE/INSERT/UPDATE queries to inform that SQL result set is not expected
 
 # format
 
@@ -81,3 +82,26 @@ The name of the Python3 script file in *pythonhome* directory.
 ## SQL
 
 The SQL statement to be executed.
+
+### SQL example 1
+Simple SQL SELECT query
+
+```YAML
+proc: SQL
+action: SELECT * FROM TEST
+```
+
+The action returns the SQL result set as JSON table in the 'res' attribute. The table itself is not valid JSON format, so it is wrapped as JSON object.
+```JSON
+{"res":[{"x":1},{"x":3},{"x":3},{"x":2}]}
+```
+### SQL example 2
+
+SQL DELETE statement. It is important to specify *updatequery*, otherwise, the error will be thrown because of the lack of the result set. The response content is empty JSON object.
+
+```YAML
+proc: SQL
+updatequery: true
+action: DELETE FROM testm
+```
+The empty {} response will be returned.
