@@ -39,7 +39,7 @@ f.close()
 
 Specifies the expected parameters in the query part of the URL string. If parameters are not found or the type is not as expected, an error is thrown. The business logic response script can expect the parameters provided and no additional check is necessary. <br>
 <br>
-Query parameters are passed to the business script as environment variable *REST_fieldname*.<br>
+Query parameters are passed to the business script as environment variables with the same name. Be careful using field names such as *HOME*, *PWD* etc.<br>
 The *pars* is the table of query field name and value type. The following value types are accepted. Default is string type. The validity of the field value is checked and an error is thrown if not valid.
 * string
 * date: Format YYYY/MM/DD
@@ -64,7 +64,12 @@ The *PARAMS* field value is string (default). The URL example.
 Response script in Python3
 ```python3
 import os
-params=os.environment["REST_PARAMS"]
+tm = os.environ["TMPFILE"]
+params=os.environ["PARAMS"]
+
+f= open(tm,"w+")
+f.write("{'response' : '" + params + "'}")
+f.close()
 ```
 
 # PYTHON3
