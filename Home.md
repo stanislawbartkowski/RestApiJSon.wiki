@@ -105,3 +105,18 @@ updatequery: true
 action: DELETE FROM testm
 ```
 The empty {} response will be returned.
+
+### SQL example 3
+SQL INSERT statement with a single parameter. The order of fields in the *pars* section is important, it reflects the order of question marks in the prepared SQL statement.
+```YAML
+proc: SQL
+updatequery: true
+action: INSERT INTO TESTM VALUES(?)
+pars:
+  - name: name
+```
+
+The corresponding REST/API call.
+```
+curl serverhostname:7999/sqlinsert?name=Hello
+```
