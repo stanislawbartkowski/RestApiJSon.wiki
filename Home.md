@@ -6,5 +6,50 @@ Welcome to the RestApiJSon wiki!
 | - | - | - | - | 
 | proc | PYTHON3\|SQL\|SHELL\|RESOURCE| PYTHON3 | Response business logic type 
 | format | JSON\|TEXT\|ZIP\|JS\|XML | JSON | Response type
+| output | STDOUT\|TMPFILE\|INTERNAL | STDOUT | Location of response content
 | action | string | (mandatory) | Depends on *proc*
 | pars | Table {name, type} | (no params) | REST/API URL query params
+
+# Format
+
+*format* describes the response content format. In most cases, it is only for additional verifying on the server-side and an error is generated if the format is not valid. Also, a valid HTTTP content type is set.
+
+* JS. The JavaScript content. The validity of the code is verified using Java 11 Nashorn engine. 
+* JSON. The JSON format is verified.
+* ZIP. No additional action
+* TEXT. No additional action
+* XML. The validity of the XML file is tested.
+
+# Output
+
+Specifies where the response script should store the response content. 
+* STDOUT. Standard output
+* TMPFILE. Temporary file. The temporary file name is passed through *TMPFILE* environment variable. 
+
+Example
+```PYTHON3
+import os
+tm = os.environ["TMPFILE"]
+
+f= open(tm,"w+")
+f.write("{ }")
+f.close()
+```
+* Pars
+
+Specifies the expected parameters in the query part of the URL string. If parameters are not found or the type is not as expected, an error is thrown. The business logic response script can expect the parameters provided and no additional check is necessary. <br>
+<br>
+Query parameters are passed to the business script as environment variable *REST_fieldname*.<br>
+The *pars* is the table of query field name and value type. The following value types are accepted. Default is string type. The validity of the field value is checked and an error is thrown if not valid.
+* string
+* date: Format YYYY/MM/DD
+* number: Number with digits after decimal point
+* log: true/false
+* int: Only digits are expected
+
+Example.
+```
+```
+# PYTHON3
+
+*Action* contains Python3 script file in *pythonhome* directory.
