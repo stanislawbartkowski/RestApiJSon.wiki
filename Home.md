@@ -77,3 +77,7 @@ f.close()
 ## PYTHON3
 
 The name of the Python3 script file in *pythonhome* directory.
+
+## SQL
+
+The SQL statement to be executed.
