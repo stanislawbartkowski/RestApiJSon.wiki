@@ -10,7 +10,7 @@ Welcome to the RestApiJSon wiki!
 | action | string | (mandatory) | Depends on *proc*
 | pars | Table {name, type} | (no params) | REST/API URL query params
 
-# Format
+# format
 
 *format* describes the response content format. In most cases, it is only for additional verifying on the server-side and an error is generated if the format is not valid. Also, a valid HTTTP content type is set.
 
@@ -20,7 +20,7 @@ Welcome to the RestApiJSon wiki!
 * TEXT. No additional action
 * XML. The validity of the XML file is tested.
 
-# Output
+# output
 
 Specifies where the response script should store the response content. 
 * STDOUT. Standard output
@@ -35,7 +35,7 @@ f= open(tm,"w+")
 f.write("{ }")
 f.close()
 ```
-# Pars
+# pars
 
 Specifies the expected parameters in the query part of the URL string. If parameters are not found or the type is not as expected, an error is thrown. The business logic response script can expect the parameters provided and no additional check is necessary. <br>
 <br>
