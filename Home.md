@@ -35,7 +35,7 @@ f= open(tm,"w+")
 f.write("{ }")
 f.close()
 ```
-* Pars
+# Pars
 
 Specifies the expected parameters in the query part of the URL string. If parameters are not found or the type is not as expected, an error is thrown. The business logic response script can expect the parameters provided and no additional check is necessary. <br>
 <br>
@@ -47,9 +47,26 @@ The *pars* is the table of query field name and value type. The following value 
 * log: true/false
 * int: Only digits are expected
 
-Example.
+Example
+
+```YAML
+proc: PYTHON3
+action: testp.py
+pars:
+  - name: PARAMS
 ```
+
+The *PARAMS* field value is string (default). The URL example.
+```BASH
+ curl hostname:7999/apiname?PARAMS=Hello
 ```
+
+Response script in Python3
+```python3
+import os
+params=os.environment["REST_PARAMS"]
+```
+
 # PYTHON3
 
 *Action* contains Python3 script file in *pythonhome* directory.
