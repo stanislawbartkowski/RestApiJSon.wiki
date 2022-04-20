@@ -120,3 +120,13 @@ The corresponding REST/API call.
 ```
 curl serverhostname:7999/sqlinsert?name=Hello
 ```
+### SQL example 4
+
+SQL SELECT statement with a single parameter. The *updatequery* marker is removed.
+
+```yaml
+proc: SQL
+action: SELECT * FROM TESTM where name=?
+pars:
+  - name: name
+```
