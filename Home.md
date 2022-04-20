@@ -91,9 +91,15 @@ proc: SQL
 action: SELECT * FROM TEST
 ```
 
-The action returns the SQL result set as JSON table in the 'res' attribute. The table itself is not valid JSON format, so it is wrapped as JSON object.
+The action returns the SQL result set as JSON table in the 'res' attribute. The table itself is not valid JSON format, so it is wrapped as JSON object. If SELECT statement returns empty result set, the table is empty.
+
 ```JSON
 {"res":[{"x":1},{"x":3},{"x":3},{"x":2}]}
+```
+
+Empty result set
+```JSON
+{"res":[]}
 ```
 ### SQL example 2
 
@@ -122,7 +128,7 @@ curl serverhostname:7999/sqlinsert?name=Hello
 ```
 ### SQL example 4
 
-SQL SELECT statement with a single parameter. The *updatequery* marker is removed.
+SQL SELECT statement with a single parameter. The *updatequery* marker is not present.
 
 ```yaml
 proc: SQL
