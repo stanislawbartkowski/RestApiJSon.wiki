@@ -170,6 +170,8 @@ f.close()
 
 The result
 ```
+Content-type: multipart/mixed;boundary=---------------------------974767299852
+.....
 ---------------------------974767299852498929531610575
 Content-Type:application/json
 {"response":" Hello "}
