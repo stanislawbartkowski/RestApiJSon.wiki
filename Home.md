@@ -20,6 +20,7 @@ Welcome to the RestApiJSon wiki!
 * ZIP. No additional action
 * TEXT. No additional action
 * XML. The validity of the XML file is tested.
+* MIXED. Generate multipart/mixed response (look below)
 
 # output
 
@@ -135,4 +136,45 @@ proc: SQL
 action: SELECT * FROM TESTM where name=?
 pars:
   - name: name
+```
+
+## Output format MIXED
+
+Output format MIXED can be used for a two-part response, the first part is JSON and the second can be any content. The second part is expected to be written to the temporary file with the name stored in the *CONTENTFILE* environment variable.
+
+Example:
+```YAML
+proc: PYTHON3
+output : TMPFILE
+format : MIXED
+action : testmulti.py
+```
+
+testmulti.py
+
+```
+pythonimport os
+tm = os.environ["TMPFILE"]
+tmc = os.environ["CONTENTFILE"]
+
+f= open(tm,"w+")
+f.write("{'response' : ' Hello '}")
+f.close()
+
+f= open(tmc,"w+")
+f.write("<AAAA> Hello </AAAA>");
+f.write("\n")
+f.write("<NEXT> next </AAAA");
+f.close()
+```
+
+The result
+```
+---------------------------974767299852498929531610575
+Content-Type:application/json
+{"response":" Hello "}
+---------------------------974767299852498929531610575
+Content-Type:text/plain
+<AAAA> Hello </AAAA>
+<NEXT> next </AAAA
 ```
