@@ -183,8 +183,48 @@ action: SELECT * FROM TESTM where name=?
 pars:
   - name: name
 ```
+## RESOURCEDIR
 
-## Output format MIXED
+This method reads all *yaml* and *json* file from the directory and returns them as a JSON table.
+
+Example<br>
+rest.properties
+```
+resdir=resources/resoudir
+```
+
+RESOURCEDIR action
+
+```
+proc: RESOURCEDIR
+dir: reports
+```
+
+The *resources/resoudir/reports* directory
+
+* file1.yaml
+```YAML
+id : 1
+name: Hello
+```
+* file2.json
+```JSON
+{
+  id: 2,
+  description: 'My name is David'
+}
+````
+
+The result:
+```JSON
+{
+res: [
+  { id:1, name: Hello}, {id:2, description: 'My name is David'}
+]
+}
+```
+
+# Output format MIXED
 
 Output format MIXED can be used for a two-part response, the first part is JSON and the second can be any content. The second part is expected to be written to the temporary file with the name stored in the *CONTENTFILE* environment variable.
 
