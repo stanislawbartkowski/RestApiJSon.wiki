@@ -4,12 +4,13 @@ Welcome to the RestApiJSon wiki!
 
 | Key | Type | Default | Description 
 | - | - | - | - | 
-| proc | PYTHON3 \| SQL \| SHELL \| RESOURCE \| PYTHON3 \| RESOURCEDIR | Response business logic type 
+| proc | PYTHON3 \| SQL \| SHELL \| RESOURCE \| RESOURCEDIR | Response business logic type 
 | format | JSON \| TEXT \| ZIP \| JS \| XML \| JSON \| MIXED | Response type
 | output | STDOUT \| TMPFILE \| INTERNAL | STDOUT | Location of response content
 | action | string | (mandatory) | Depends on *proc*
 | pars | Table {name, type} | (no params) | REST/API URL query params
 | updatequery | true/false | false | Valid only for SQL proc. Should be added to DELETE/INSERT/UPDATE queries to inform that SQL result set is not expected
+| setenvir | true/false | false | Sets all configuration parameters as *ENV_* environment variables
 
 # format
 
@@ -21,6 +22,29 @@ Welcome to the RestApiJSon wiki!
 * TEXT. No additional action
 * XML. The validity of the XML file is tested.
 * MIXED. Generate multipart/mixed response (look below)
+
+# setenvir
+
+If *true, all configuration parameters are available in PYTHON3 or SHELL script as environment variables with the name prefixed with *ENV_*. It should be used only if needed, otherwise, some vulnerable data like database passwords can be exposed that way.<br>
+
+Example<br>
+
+rest.properties
+
+```
+url=jdbc:postgresql://localhost:5432/querydb
+user=queryuser
+password=secret
+
+driverclass=org.postgresql.Driver
+jdbcjar=/usr/share/java/postgresql-jdbc.jar
+
+```
+Environment variables after enabling *setenvir*. <br>
+
+* ENV_url=jdbc:postgresql://localhost:5432/querydb
+* ENV_user=queryuser
+* ENV_password=secret
 
 # output
 
@@ -41,7 +65,7 @@ f.close()
 
 Specifies the expected parameters in the query part of the URL string. If parameters are not found or the type is not as expected, an error is thrown. The business logic response script can expect the parameters provided and no additional check is necessary. <br>
 <br>
-Query parameters are passed to the business script as environment variables with the same name. Be careful using field names such as *HOME*, *PWD* etc.<br>
+Query parameters are passed to the SHELL or PYHON3 scripts as environment variables with the same name. Be careful using field names such as *HOME*, *PWD* etc.<br>
 The *pars* is the table of query field name and value type. The following value types are accepted. Default is string type. The validity of the field value is checked and an error is thrown if not valid.
 * string
 * date: Format YYYY/MM/DD
@@ -76,9 +100,13 @@ f.close()
 
 # action
 
+## URL parameters
+
+*PYTHON3*
+
 ## PYTHON3
 
-The name of the Python3 script file in *pythonhome* directory.
+The name of the Python3 script file in the *pythonhome* directory.
 
 ## SQL
 
