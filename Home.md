@@ -11,6 +11,8 @@ Welcome to the RestApiJSon wiki!
 | pars | Table {name, type} | (no params) | REST/API URL query params
 | updatequery | true/false | false | Valid only for SQL proc. Should be added to DELETE/INSERT/UPDATE queries to inform that SQL result set is not expected
 | setenvir | true/false | false | Sets all configuration parameters as *ENV_* environment variables
+| method | PUT \| GET\| \|POST \| DELETE | GET | HTTP method implemented
+| upload | true/false | false | Only for PUT, POST and DELETE. The data is submitted as JSON file.
 
 # format
 
@@ -22,6 +24,11 @@ Welcome to the RestApiJSon wiki!
 * TEXT. No additional action
 * XML. The validity of the XML file is tested.
 * MIXED. Generate multipart/mixed response (look below)
+
+# upload
+
+The data is submitted with the REST/API POST, GET or DELETE call. The data is stored in the temporary file with the name passed as *UPLOADEDFILE* environment variable.
+
 
 # setenvir
 
