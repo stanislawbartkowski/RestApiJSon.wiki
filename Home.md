@@ -107,13 +107,24 @@ f.close()
 
 # action
 
-## URL parameters
-
-*PYTHON3*
-
 ## PYTHON3
 
-The name of the Python3 script file in the *pythonhome* directory.
+The name of the Python3 script file in the *pythonhome* directory. It can be a single parameter, the name of the Python3 script, or a list of values passed to the Python3 interpreter.
+
+Example 1, a script is executed
+```
+proc: PYTHON3
+action: testtablehandle.py
+```
+
+Example 2, a script and parameter are passed. The method *submit* from *testtablehandle.py* python script is executed
+
+```
+proc: PYTHON3
+action:
+  - testtablehandle.py
+  - submit```
+```
 
 ## SQL
 
