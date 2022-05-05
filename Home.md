@@ -117,13 +117,23 @@ proc: PYTHON3
 action: testtablehandle.py
 ```
 
-Example 2, a script and parameter are passed. The method *submit* from *testtablehandle.py* python script is executed
+Example 2, a script and parameter are passed and can be used in the script.
 
 ```
 proc: PYTHON3
 action:
   - testtablehandle.py
-  - submit```
+  - submit
+```
+
+testtablehandle.py
+```python
+...
+if __name__ == '__main__':
+    what = sys.argv[1]
+    if what == "checkid": checkid()
+    if what == "submit": submit()
+
 ```
 
 ## SQL
