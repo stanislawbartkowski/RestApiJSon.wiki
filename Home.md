@@ -210,16 +210,16 @@ name: Hello
 * file2.json
 ```JSON
 {
-  id: 2,
-  description: 'My name is David'
+  "id": 2,
+  "description": "My name is David"
 }
 ````
 
 The result:
 ```JSON
 {
-res: [
-  { id:1, name: Hello}, {id:2, description: 'My name is David'}
+"res": [
+  { "id":1, "name": "Hello"}, {"id":2, "description": "My name is David"}
 ]
 }
 ```
